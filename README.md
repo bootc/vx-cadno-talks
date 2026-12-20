@@ -70,7 +70,7 @@ PDFs aren't committed. On every push to `main` that changes anything in a talk's
 
 | Date | Event | Title | Slides | Recording |
 | ---- | ----- | ----- | ------ | --------- |
-| 1 or 2 Feb 2027 (TBC) | CfgMgmtCamp 2027 | vx-cadno: A Drop-In Replacement for the OpenVox CA, Built to Scale | [talks/2027-cfgmgmtcamp](talks/2027-cfgmgmtcamp/) | — |
+| 2 Feb 2027 | CfgMgmtCamp 2027 | [vx-cadno: A Drop-In Replacement for the OpenVox CA, Built to Scale](https://cfp.cfgmgmtcamp.org/ghent2027/talk/USANXR/) | [talks/2027-cfgmgmtcamp](talks/2027-cfgmgmtcamp/) | — |
 
 ## Licence
 

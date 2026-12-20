@@ -2,11 +2,13 @@
 
 Working copy of the public parts of the Pretalx proposal, so changes can be agreed here and pasted into Pretalx. Pretalx text fields accept Markdown. Each field below is written exactly as it should be pasted, so copy from the source file rather than a rendered preview, which drops the formatting. Notes about a field are in italics and aren't part of it.
 
+Public talk page: <https://cfp.cfgmgmtcamp.org/ghent2027/talk/USANXR/>
+
 Proposal state: **confirmed** (accepted 29 September 2026, confirmed 30 September 2026).
 
 ## Title
 
-_Maximum 200 characters. Changed after acceptance, when the project was renamed from openvox-ca to vx-cadno in December 2026 ([#738](https://github.com/voxpupuli/vx-cadno/issues/738)); not yet updated in Pretalx._
+_Maximum 200 characters. Changed after acceptance, when the project was renamed from openvox-ca to vx-cadno in December 2026 ([#738](https://github.com/voxpupuli/vx-cadno/issues/738))._
 
 vx-cadno: A Drop-In Replacement for the OpenVox CA, Built to Scale
 
