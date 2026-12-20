@@ -8,7 +8,7 @@ layout: section
 
 # Built with LLMs
 
-<!-- REFRESH-BEFORE-TALK: The two stats. As of 2026-12-01: 245 commits mentioning the council; 21 docs-audit + 62 docs-update commits (shown as 80+). Recompute: `gh api 'search/commits?q=repo:voxpupuli/openvox-ca+council' --jq .total_count`, then the same with `docs-audit` and `docs-update` as the query. Round down on the slide, put exact figures and the new date in the speaker notes. -->
+<!-- REFRESH-BEFORE-TALK: The two stats. As of 2026-12-01: 245 commits mentioning the council; 21 docs-audit + 62 docs-update commits (shown as 80+). Recompute: `gh api 'search/commits?q=repo:voxpupuli/vx-cadno+council' --jq .total_count`, then the same with `docs-audit` and `docs-update` as the query. Round down on the slide, put exact figures and the new date in the speaker notes. -->
 
 <div class="relative grid grid-cols-5 gap-4 mt-6 text-center">
   <div class="absolute h-1 rounded-full" style="top: calc(1.75rem - 2px); left: 10%; width: 80%; background: var(--ov-orange)"></div>
@@ -51,10 +51,10 @@ layout: section
 </div>
 
 <!--
-- openvox-ca is written with LLM coding agents, Claude Code among them. The lola modules come from https://github.com/lolables:
+- vx-cadno is written with LLM coding agents, Claude Code among them. The lola modules come from https://github.com/lolables:
   - **review-council**: a panel of reviewer agents (security, testing, docs, operations, intent drift) that reviews changes; its findings are verified against the code before they're reported.
   - **project-docs**: `/docs-audit` finds drift between code and documentation, `/docs-update` fixes it.
-  - **cranky-review**: a fickle FOSS user who tries the documented commands and reports where docs and reality disagree (e.g. [#653](https://github.com/voxpupuli/openvox-ca/pull/653), a batch of cranky-review docs fixes).
+  - **cranky-review**: a fickle FOSS user who tries the documented commands and reports where docs and reality disagree (e.g. [#653](https://github.com/voxpupuli/vx-cadno/pull/653), a batch of cranky-review docs fixes).
 - Humans approve and merge every PR, but not every line gets read. The safety net is the automation on the next slide.
 - Numbers from GitHub commit search on 1 December 2026 (**recheck before the talk**):
   - 245 commits mentioning the council, e.g. "Raised as a low finding by the Council review on #697";
@@ -65,7 +65,7 @@ layout: section
 
 # What every PR has to pass
 
-<!-- REFRESH-BEFORE-TALK: Merge rules in the dark bar. As of 2026-12-01: required checks “CI success” and “Container images success”, CodeQL (errors, high or higher), signed commits, one approving review. Recompute: `gh api repos/voxpupuli/openvox-ca/rules/branches/main`; for the CI cards, the job names in `.github/workflows/ci.yml`. Update the bar, the cards and the speaker notes. -->
+<!-- REFRESH-BEFORE-TALK: Merge rules in the dark bar. As of 2026-12-01: required checks “CI success” and “Container images success”, CodeQL (errors, high or higher), signed commits, one approving review. Recompute: `gh api repos/voxpupuli/vx-cadno/rules/branches/main`; for the CI cards, the job names in `.github/workflows/ci.yml`. Update the bar, the cards and the speaker notes. -->
 
 <div class="grid grid-cols-3 gap-4">
 <div class="rounded-xl px-5 py-3" style="background: var(--ov-code-bg); border-left: 6px solid var(--ov-orange)">
@@ -78,7 +78,7 @@ layout: section
 </div>
 <div class="rounded-xl px-5 py-3" style="background: var(--ov-code-bg); border-left: 6px solid var(--ov-orange)">
 <div class="flex items-center gap-3 text-lg font-700"><div class="i-ph-arrows-left-right-duotone text-2xl shrink-0" style="color: var(--ov-orange)" />Migration round trip</div>
-<div class="mt-1 text-sm" style="color: var(--ov-muted)">OpenVox Server to openvox-ca and back, on the same directory</div>
+<div class="mt-1 text-sm" style="color: var(--ov-muted)">OpenVox Server to vx-cadno and back, on the same directory</div>
 </div>
 <div class="rounded-xl px-5 py-3" style="background: var(--ov-code-bg); border-left: 6px solid var(--ov-orange)">
 <div class="flex items-center gap-3 text-lg font-700"><div class="i-ph-file-magnifying-glass-duotone text-2xl shrink-0" style="color: var(--ov-orange)" />API contract</div>
@@ -106,7 +106,7 @@ layout: section
 
 <!--
 - CI (`.github/workflows/ci.yml`) also runs format/vet/tidy, Dockerfile, Markdown and shell linting, the monitoring mixin, the Helm chart against Helm 3 and 4, release artefact and package builds, and compose integration tests.
-- The OpenVox stack test runs real agents against openvox-ca with OpenVox Server (CA disabled) and OpenVoxDB, as on "Deliberate differences".
+- The OpenVox stack test runs real agents against vx-cadno with OpenVox Server (CA disabled) and OpenVoxDB, as on "Deliberate differences".
 - Storage backends: one CI job each for PostgreSQL, MySQL, etcd, Redis (two suites) and OpenBao, against the real service in a container, except etcd, whose suite runs an embedded etcd in-process.
 - Merge rules are the `main` branch ruleset: required checks "CI success" and "Container images success", CodeQL with no errors or high-severity alerts, signed commits, no force pushes, and one approving review. Checked via the GitHub API on 1 December 2026.
 -->

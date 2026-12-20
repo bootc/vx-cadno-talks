@@ -8,7 +8,7 @@ layout: section
 
 # Where this started
 
-<!-- REFRESH-BEFORE-TALK: Latest openvox-ca release in the timeline’s “Today” stop. As of 2026-12-01: 1.0.0-beta1. Recompute: `gh release list -R voxpupuli/openvox-ca --limit 1`. If newer, update this stop and every `1.0.0-beta1` in pages/ (`grep -rn 1.0.0-beta1 pages/`). -->
+<!-- REFRESH-BEFORE-TALK: Latest release in the timeline’s “Today” stop. As of 2026-12-20: 1.0.0-beta1, released as openvox-ca; 1.0.0-beta2, the first as vx-cadno, not yet tagged. Recompute: `gh release list -R voxpupuli/vx-cadno --limit 1`. Once a vx-cadno release is out, drop “as openvox-ca”. If newer, update this stop and every `1.0.0-beta1` in pages/ (`grep -rn 1.0.0-beta1 pages/`). -->
 
 <div class="relative grid grid-cols-4 gap-6 mt-8 mb-10 text-center">
   <div class="absolute h-1 rounded-full" style="top: calc(4.75rem - 2px); left: 12.5%; width: 25%; background: repeating-linear-gradient(90deg, var(--ov-muted) 0 10px, transparent 10px 18px)"></div>
@@ -39,8 +39,8 @@ layout: section
   <div class="relative">
     <div class="h-8 mb-3 text-sm font-700 tracking-widest uppercase" style="color: var(--ov-muted)">Today</div>
     <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center border-4 shadow-lg" style="border-color: var(--ov-ink); background: var(--ov-orange)"><div class="i-ph-rocket-launch-duotone text-3xl" /></div>
-    <div class="mt-4 text-xl font-700">openvox-ca</div>
-    <div class="text-base" style="color: var(--ov-muted)">1.0.0-beta1</div>
+    <div class="mt-4 text-xl font-700">vx-cadno</div>
+    <div class="text-base" style="color: var(--ov-muted)">1.0.0-beta1 as openvox-ca</div>
   </div>
 </div>
 
@@ -56,7 +56,7 @@ layout: section
 - It was an offshoot of SIMP (the System Integrity Management Platform, now Sicura): [simp-webrick](https://github.com/trevor-vaughan/simp-webrick), forked from the last Puppet commit before the WEBrick master was removed ([puppet#6794](https://github.com/puppetlabs/puppet/pull/6794)).
 - It stopped when I hit the CA integration: too much time and complexity for the time I had.
 - SIMP and Sicura deployments always put the CA on a separate service, for separation of duties. So a fully separate CA was a natural fit.
-- In February 2026 that became golang-puppet-ca, the CA on its own in Go; simp-webrick now proxies `/puppet-ca/v1` to it. In April 2026 I handed it to Vox Pupuli, where it became openvox-ca and Chris Boot took over as primary developer.
+- In February 2026 that became golang-puppet-ca, the CA on its own in Go; simp-webrick now proxies `/puppet-ca/v1` to it. In April 2026 I handed it to Vox Pupuli, where it became openvox-ca and Chris Boot took over as primary developer. In December 2026 it was renamed vx-cadno ([#738](https://github.com/voxpupuli/vx-cadno/issues/738)): *cadno* is Welsh for fox, and `vx-` is a prefix to share across the next-generation replacement tools, so they tab-complete together.
 -->
 
 ---
@@ -102,7 +102,7 @@ layout: section
 <!--
 - The CA was a logical isolation point: agents and tools already reach it over its own HTTP API, and scaled-out OpenVox installs already split it onto a dedicated server. Replacing just the CA needs no change to catalogs, reports or OpenVoxDB.
 - There is an appetite for Go in the Puppet space: Choria (Go since 2017), and Vox Pupuli's own g10k (r10k in Go, since 2015), webhook-go (the Puppet webhook server, since 2021) and gorge (a Puppet Forge server, since 2024). OpenVox View's backend is Go too.
-- Go lets us cut the moving parts: one statically linked binary using the standard library's crypto, with no JVM or JRuby. That makes a more isolated, more secure CA, and an easier one to audit.
+- Go lets us cut the moving parts: one statically linked binary using the standard library's crypto, with no JVM or JRuby. That makes vx-cadno more isolated, more secure, and easier to audit.
 - Trevor's take (his call how hard to push it): if the CA can leave the JVM, why not the rest?
   - [simp-webrick](https://github.com/trevor-vaughan/simp-webrick) runs a Puppet 8 master in Ruby on Passenger/Apache, with all CA work delegated to the Go CA. Working today: full agent bootstrap (CSR, signed certificate, catalog compile, apply), CRL revocation with automatic refresh on the master, and autoscaled compilers on Kubernetes (minikube). Still open: persistent volumes, real (non-container) clients, a comparison with OpenVox Server. Its README still says "massive work in progress (…but it seems to work)".
   - [voxagent](https://github.com/trevor-vaughan/voxagent) is a Go Puppet agent with opportunistic Ruby fallback, started 24 November 2026 and marked proof of concept. It applies a catalog, writes a `report_format 12` report, and refuses a catalog containing types it can't implement before applying anything; `voxagent agent --server` does a run against an OpenVox server.

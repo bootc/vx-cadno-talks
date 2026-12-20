@@ -2,7 +2,7 @@
 layout: cover
 ---
 
-# openvox-ca
+# vx-cadno
 
 ## A Drop-In Replacement <br>for the OpenVox CA, Built to Scale
 
@@ -29,7 +29,7 @@ layout: section
 <img src="../assets/chris-boot.jpeg" alt="Chris Boot" class="w-28 h-28 rounded-full object-cover shrink-0">
 <div>
 <div class="text-3xl font-700">Chris Boot</div>
-<div class="text-lg" style="color: var(--ov-muted)">openvox-ca maintainer</div>
+<div class="text-lg" style="color: var(--ov-muted)">vx-cadno maintainer</div>
 </div>
 </div>
 
@@ -44,7 +44,7 @@ layout: section
 <img src="../assets/trevor-vaughan.png" alt="Trevor Vaughan" class="w-28 h-28 rounded-full object-cover shrink-0">
 <div>
 <div class="text-3xl font-700">Trevor Vaughan</div>
-<div class="text-lg" style="color: var(--ov-muted)">openvox-ca creator</div>
+<div class="text-lg" style="color: var(--ov-muted)">vx-cadno creator</div>
 </div>
 </div>
 

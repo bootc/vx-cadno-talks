@@ -6,9 +6,9 @@ Proposal state: **confirmed** (accepted 29 September 2026, confirmed 30 Septembe
 
 ## Title
 
-_Maximum 200 characters._
+_Maximum 200 characters. Changed after acceptance, when the project was renamed from openvox-ca to vx-cadno in December 2026 ([#738](https://github.com/voxpupuli/vx-cadno/issues/738)); not yet updated in Pretalx._
 
-openvox-ca: A Drop-In Replacement for the OpenVox CA, Built to Scale
+vx-cadno: A Drop-In Replacement for the OpenVox CA, Built to Scale
 
 ## Session type
 
@@ -20,14 +20,14 @@ Vox/Puppet.
 
 ## Abstract
 
-Every OpenVox and Puppet fleet trusts a certificate authority written in Clojure — a language with a shrinking pool of maintainers, running security-sensitive code that very few contributors are equipped to review or safely change. **openvox-ca** is a from-scratch reimplementation of that CA in Go: a small, self-contained binary that speaks the exact same HTTP API your agents already use and reads/writes the same on-disk CA layout, so existing fleets can adopt it with minimal reconfiguration. We picked Go deliberately, for this component specifically: a CA is a security perimeter, and it benefits from being its own small, independently-scalable process rather than living inside whatever runtime the rest of the server uses. Chris Boot and Trevor Vaughan, the maintainers of openvox-ca, introduce the project, the reasoning behind it, and how you can help.
+Every OpenVox and Puppet fleet trusts a certificate authority written in Clojure — a language with a shrinking pool of maintainers, running security-sensitive code that very few contributors are equipped to review or safely change. **vx-cadno** is a from-scratch reimplementation of that CA in Go: a small, self-contained binary that speaks the exact same HTTP API your agents already use and reads/writes the same on-disk CA layout, so existing fleets can adopt it with minimal reconfiguration. We picked Go deliberately, for this component specifically: a CA is a security perimeter, and it benefits from being its own small, independently-scalable process rather than living inside whatever runtime the rest of the server uses. Chris Boot and Trevor Vaughan, the maintainers of vx-cadno, introduce the project, the reasoning behind it, and how you can help.
 
 ## Description
 
 _Optional._
 
-- Project: <https://github.com/voxpupuli/openvox-ca>
-- Slides (WIP): <https://github.com/bootc/openvox-ca-talks/tree/main/talks/2027-cfgmgmtcamp>
+- Project: <https://github.com/voxpupuli/vx-cadno>
+- Slides (WIP): <https://github.com/bootc/vx-cadno-talks/tree/main/talks/2027-cfgmgmtcamp>
 
 ## Speakers
 
