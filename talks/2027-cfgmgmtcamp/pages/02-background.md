@@ -8,7 +8,7 @@ layout: section
 
 # Where this started
 
-<!-- REFRESH-BEFORE-TALK: Latest release in the timeline’s “Today” stop. As of 2026-12-20: 1.0.0-beta1, released as openvox-ca; 1.0.0-beta2, the first as vx-cadno, not yet tagged. Recompute: `gh release list -R voxpupuli/vx-cadno --limit 1`. Once a vx-cadno release is out, drop “as openvox-ca”. If newer, update this stop and every `1.0.0-beta1` in pages/ (`grep -rn 1.0.0-beta1 pages/`). -->
+<!-- REFRESH-BEFORE-TALK: Latest release in the timeline’s “Today” stop. As of 2026-12-29: 1.0.0-beta2 (29 December 2026), the first release as vx-cadno. Recompute: `gh release list -R voxpupuli/vx-cadno --limit 1`. If newer, update this stop and every `1.0.0-beta2` in pages/ (`grep -rn 1.0.0-beta2 pages/`). -->
 
 <div class="relative grid grid-cols-4 gap-6 mt-8 mb-10 text-center">
   <div class="absolute h-1 rounded-full" style="top: calc(4.75rem - 2px); left: 12.5%; width: 25%; background: repeating-linear-gradient(90deg, var(--ov-muted) 0 10px, transparent 10px 18px)"></div>
@@ -40,7 +40,7 @@ layout: section
     <div class="h-8 mb-3 text-sm font-700 tracking-widest uppercase" style="color: var(--ov-muted)">Today</div>
     <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center border-4 shadow-lg" style="border-color: var(--ov-ink); background: var(--ov-orange)"><div class="i-ph-rocket-launch-duotone text-3xl" /></div>
     <div class="mt-4 text-xl font-700">vx-cadno</div>
-    <div class="text-base" style="color: var(--ov-muted)">1.0.0-beta1 as openvox-ca</div>
+    <div class="text-base" style="color: var(--ov-muted)">1.0.0-beta2</div>
   </div>
 </div>
 
@@ -63,7 +63,7 @@ layout: section
 
 # Why Go, and only for the CA
 
-<!-- REFRESH-BEFORE-TALK: voxagent status in Trevor's box. As of 2026-12-01: proof of concept, started 2026-11-24. Recompute: `gh api repos/trevor-vaughan/voxagent/readme --jq .content | base64 -d | grep -m1 Status`. Update the box and its speaker notes. -->
+<!-- REFRESH-BEFORE-TALK: voxagent status in Trevor's box. As of 2026-12-29: proof of concept, started 2026-11-24. Recompute: `gh api repos/trevor-vaughan/voxagent/readme --jq .content | base64 -d | grep -m1 Status`. Update the box and its speaker notes. -->
 
 <div class="grid grid-cols-[1fr_auto] gap-10 items-center -mt-2">
 <div class="grid grid-cols-2 gap-4">
